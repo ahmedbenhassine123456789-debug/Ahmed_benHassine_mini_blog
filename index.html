@@ -6,38 +6,59 @@
 <title>InkFlow — Mini Blog</title>
 <link href="style.css" rel="stylesheet">
 </head>
-
 <body>
-
+<!-- HEADER -->
 <header>
   <div class="nav-inner">
+    <!-- logo -->
     <a class="logo" onclick="resetView()">Ink<span>Flow</span></a>
-
+    <!-- recherche -->
     <div class="search-bar">
       <input id="searchInput" type="text" placeholder="Rechercher..." oninput="render()">
     </div>
   </div>
 </header>
-
+<!-- CATEGORIES (remplie par JS) -->
 <div class="category-bar">
   <div class="cat-inner" id="catBar"></div>
 </div>
-
+<!-- MAIN -->
 <div class="main-wrap">
-
+  <!-- compteur articles -->
   <h2>Articles <span id="feedCount"></span></h2>
-
+  <!-- grille articles -->
   <div class="articles-grid" id="articlesGrid"></div>
-
+  <!-- FORMULAIRE AJOUT ARTICLE (UNE SEULE FOIS) -->
+  <div class="sidebar-card">
+    <h3>➕ Créer un article</h3>
+    <!-- titre -->
+    <input id="t" placeholder="Titre">
+    <!-- contenu -->
+    <textarea id="c" placeholder="Contenu"></textarea>
+    <!-- catégorie -->
+    <select id="cat">
+      <option value="tech">💻 Tech</option>
+      <option value="voyage">✈️ Voyage</option>
+      <option value="cuisine">🍕 Cuisine</option>
+      <option value="culture">🎭 Culture</option>
+      <option value="science">🔬 Science</option>
+      <option value="sport">⚽ Sport</option>
+      <option value="art">🎨 Art</option>
+      <option value="autres">📌 Autres</option>
+    </select>
+    <!-- bouton ajout -->
+    <button onclick="addArticle()">Ajouter</button>
+  </div>
 </div>
-
-<!-- DETAIL -->
+<!-- MODAL DETAIL ARTICLE -->
 <div class="modal-overlay" id="detailModal" onclick="closeModal('detailModal')">
   <div class="modal">
     <div id="detailContent"></div>
   </div>
 </div>
 
+<!-- JS -->
 <script src="script.js"></script>
+
 </body>
 </html>

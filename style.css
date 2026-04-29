@@ -1,105 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+/*
+   VARIABLES CSS
+   - permet de centraliser les couleurs et styles
+   - facilite la modification du design
+*/
 :root {
-  --bg: #f9fafb;       /* fond blog réel */
-  --text: #1f2937;     /* texte principal */
-  --muted: #6b7280;    /* texte secondaire */
-  --primary: #2563eb;  /* bleu blog (très utilisé) */
-  --card: #ffffff;     /* cartes */
-  --border: #e5e7eb;   /* bordures légères */
+  --bg: #f4f6f9;          /* couleur du fond */
+  --text: #1f2937;        /* couleur du texte principal */
+  --muted: #6b7280;       /* texte secondaire */
+  --primary: #2563eb;     /* couleur principale */
+  --primary-dark: #1d4ed8;/* bleu foncé pour hover */
+  --card: #ffffff;        /* fond des cartes */
+  --border: #e5e7eb;      /* bordures légères */
+  --shadow: 0 2px 12px rgba(0,0,0,0.07); /* ombre douce */
+  --radius: 10px;         /* arrondis des éléments */
 }
-
+/*
+   RESET CSS
+   - supprime marges par défaut des navigateurs
+*/
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Arial", sans-serif;
 }
-
+/*
+   STYLE GLOBAL DU BODY
+   - définit la police principale
+   - couleur de fond + texte
+*/
 body {
+  font-family: 'Inter', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
 }
 
-/* HEADER */
+
+/* 
+   HEADER (barre du haut)
+   - fixe en haut (sticky)
+   - centré
+*/
 header {
   background: white;
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-  padding: 20px;
-  font-weight: bold;
+  border-bottom: 2px solid var(--border);
+  padding: 18px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow);
 }
-
-/* CONTAINER */
+/* titre du site */
+header h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+/*
+   CONTAINER PRINCIPAL
+   - limite la largeur du contenu
+ */
 .container {
-  max-width: 1000px;
+  max-width: 1050px;
   margin: auto;
-  padding: 20px;
+  padding: 30px 20px;
 }
-
-/* CONTROLS */
+/*
+   BARRE DE CONTRÔLE
+   - recherche + filtres
+*/
 .controls {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
 }
-
+/* inputs et select */
 input, select {
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
   outline: none;
   flex: 1;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  background: white;
+  transition: border-color 0.2s;
 }
-
+/* effet focus sur input/select */
+input:focus, select:focus {
+  border-color: var(--primary);
+}
+  /*BOUTONS*/
 button {
-  padding: 10px 15px;
+  padding: 10px 20px;
   background: var(--primary);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius);
   cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.2s, transform 0.1s;
 }
-
+/* hover bouton */
 button:hover {
-  opacity: 0.9;
+  background: var(--primary-dark);
 }
-
-/* GRID */
+/* clic bouton */
+button:active {
+  transform: scale(0.97);
+}
+  /* GRILLE DES ARTICLES
+   - affichage en cartes
+  */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
 }
-
-/* CARD */
+  /*CARTE ARTICLE*/
 .card {
   background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 15px;
-  transition: 0.2s;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-
+/* effet hover carte */
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.12);
 }
-
-/* CATEGORY */
+/* catégorie de l’article */
 .category {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--primary);
-  font-weight: bold;
-  margin-bottom: 5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-
-/* TITLE */
+/* titre de l’article */
 .card h3 {
-  margin-bottom: 8px;
+  font-family: 'Merriweather', serif;
+  font-size: 1rem;
+  line-height: 1.4;
 }
-
-/* TEXT */
+/* texte de l’article */
 .card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  flex: 1;
+}
+/* footer de la carte */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+/* lien dans footer */
+.card-footer a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+/* hover lien */
+.card-footer a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .controls {
+    flex-direction: column; /* inputs en colonne */
+  }
+
+  header h1 {
+    font-size: 1.2rem;
+  }
 }
